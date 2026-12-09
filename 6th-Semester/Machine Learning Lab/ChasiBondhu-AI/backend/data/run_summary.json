@@ -1,0 +1,30 @@
+{
+  "project": "ChashiBondhu AI",
+  "source_file": "Bangladesh_Climate_Master_Fixed_2001_2025.csv",
+  "rows": 31200,
+  "grid_points": 104,
+  "start_year": 2001,
+  "end_year": 2025,
+  "monthly_records_per_grid_expected": 300,
+  "parameters": [
+    "T2M",
+    "T2M_MAX",
+    "T2M_MIN",
+    "PRECTOTCORR",
+    "RH2M",
+    "SOLAR"
+  ],
+  "derived_rainfall_column": "RAIN_EST_MM",
+  "selected_models": {
+    "T2M": "HistGradientBoosting",
+    "T2M_MAX": "HistGradientBoosting",
+    "T2M_MIN": "HistGradientBoosting",
+    "PRECTOTCORR": "RandomForest",
+    "RH2M": "RandomForest",
+    "SOLAR": "RandomForest"
+  },
+  "prediction_task": "Next-month climate forecasting at NASA grid points",
+  "district_mapping": "Optional four-nearest-grid IDW from uploaded boundary polygons",
+  "bbs_used": false,
+  "limitation": "No crop-yield model is trained in this NASA-only notebook."
+}
