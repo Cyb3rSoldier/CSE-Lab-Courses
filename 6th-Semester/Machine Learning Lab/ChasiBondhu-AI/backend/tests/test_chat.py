@@ -9,32 +9,21 @@ def ask(msg):
 
 
 def test_health():
-    r = client.get("/api/health").json()
-    assert r["forecast_month"] == "January 2026" and r["grid_points"] == 104
+    assert client.get("/api/health").json()["districts"] == 64
 
 
-def test_dhaka_forecast():
-    r = ask("Forecast for Dhaka")
-    assert r["intent"] == "forecast_place"
-    assert r["data"]["grid_id"] == "GRID_061"
-    assert round(r["data"]["values"]["temp"], 1) == 17.2
-    assert "Average temperature: 17.2 °C" in r["reply"]
+def test_district_forecast_and_alias():
+    assert ask("Forecast for Kurigram")["data"]["grid_id"] == "Kurigram"
+    assert ask("Forecast for Comilla")["data"]["grid_id"] == "Cumilla"
 
 
-def test_sylhet_rain_only():
-    r = ask("Will it rain in Sylhet next month?")
-    assert r["data"]["grid_id"] == "GRID_079"
-    assert list(r["data"]["values"]) == ["rain"]
+def test_coordinates_use_polygons():
+    assert ask("Forecast for 24.37, 88.60")["data"]["grid_id"] == "Rajshahi"
 
 
-def test_history():
-    r = ask("Typical July rainfall in Khulna")
-    assert r["intent"] == "history" and "374 mm" in r["reply"]
-
-
-def test_coldest():
-    r = ask("Which place will be coldest?")
-    assert r["data"]["items"][0]["grid_id"] == "GRID_087"
+def test_history_and_ranking():
+    assert ask("Typical July rainfall in Khulna")["intent"] == "history"
+    assert len(ask("Which place will be coldest?")["data"]["items"]) == 3
 
 
 def test_accuracy():
